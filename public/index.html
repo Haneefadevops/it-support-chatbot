@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🤖</div>
+                    <div>
+                        <h1>IT Support Assistant</h1>
+                        <p class="header-subtitle">First Line Technical Support</p>
+                    </div>
+                </div>
+                <div class="ticket-info" id="ticketInfo" style="display: none;">
+                    <div class="ticket-label">Ticket #</div>
+                    <div class="ticket-number" id="ticketNumber">-</div>
+                    <div class="ticket-status" id="ticketStatus">
+                        <span class="status-badge status-open">OPEN</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">💬</div>
+                    <h2>Welcome to IT Support</h2>
+                    <p>I'm your first-line support assistant. I can help you with:</p>
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <span class="feature-icon">🌐</span>
+                            <span>Network Issues</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💻</span>
+                            <span>OS Problems</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📧</span>
+                            <span>Microsoft Office</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🖨️</span>
+                            <span>Printer Issues</span>
+                        </div>
+                    </div>
+                    <button class="start-chat-btn" id="startChatBtn">
+                        <span>Start New Support Session</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="messages-area" id="messagesArea" style="display: none;">
+                <div class="messages" id="messages"></div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area" id="inputArea" style="display: none;">
+            <div class="input-container">
+                <textarea 
+                    id="messageInput" 
+                    placeholder="Describe your issue..."
+                    rows="1"
+                ></textarea>
+                <button class="send-button" id="sendButton">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-footer">
+                Press Enter to send, Shift + Enter for new line
+            </div>
+        </div>
+
+        <!-- Escalation Modal -->
+        <div class="modal" id="escalationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Escalation Required</h2>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>To escalate this ticket to our second-line support team, please provide your contact information:</p>
+                    <form id="escalationForm">
+                        <div class="form-group">
+                            <label for="userName">Full Name *</label>
+                            <input type="text" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userUsername">Username *</label>
+                            <input type="text" id="userUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userContact">Contact Number *</label>
+                            <input type="tel" id="userContact" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email Address *</label>
+                            <input type="email" id="userEmail" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Escalation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
